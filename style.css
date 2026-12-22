@@ -1,0 +1,65 @@
+:root{--wax:#221B16;--raised:#2E261F;--ink:#ECE1CB;--soft:#B9AB95;--line:#463A30;--verdigris:#74BBAA;--dark:#2B2018;
+--display:Optima,Candara,"Gill Sans Nova","Gill Sans",Ubuntu,sans-serif;--text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--side:max(20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--wax);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:400 18px/1.6 var(--text);overflow-x:hidden}
+video,img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-size:24px}
+a{color:var(--verdigris);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--verdigris);outline-offset:3px}
+
+/* The title stands on the bare ceiling and wall of the recorded room, so it is dark on light. */
+.hero{position:relative;height:min(100svh,56.25vw);min-height:560px;overflow:hidden;background:#b9b1a6}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.title{position:absolute;left:0;right:0;top:clamp(28px,4.6vw,84px);text-align:center;color:var(--dark);padding:0 20px}
+h1{font-size:clamp(52px,9vw,148px);line-height:1}
+.title p{font-size:clamp(19px,1.9vw,28px);line-height:1.35;margin:.5em 0 1em}
+.button{display:inline-block;background:var(--dark);color:#F6EEDD;text-decoration:none;padding:13px 28px;border-radius:999px;font-weight:500}
+.button:hover{background:#245F55}
+
+section{padding:0 var(--side);margin-top:clamp(80px,10vw,150px)}
+.intro{margin-top:clamp(56px,7vw,104px)}
+.lead{font-family:var(--display);font-size:clamp(23px,2.5vw,34px);line-height:1.4;max-width:29em}
+.trailer{margin-top:clamp(48px,6vw,88px);scroll-margin-top:20px}
+.trailer video{width:100%;aspect-ratio:16/9;background:#17110D;border-radius:14px}
+
+.words p{margin-top:18px;color:var(--soft);max-width:36em}
+.words .fact{color:var(--verdigris)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:28px;margin-top:36px;align-items:start}
+.picture{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--raised)}
+.picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#next{opacity:0;transition:opacity .35s}
+#next.on{opacity:1}
+ol{list-style:none;padding:0}
+ol button{all:unset;box-sizing:border-box;display:flex;gap:14px;width:100%;padding:7px 14px;border-radius:9px;cursor:pointer;color:var(--soft);font-size:16px;line-height:1.4}
+ol button time{font-variant-numeric:tabular-nums;color:inherit;opacity:.75;min-width:2.6em}
+ol button:hover{color:var(--ink)}
+ol button[aria-pressed=true]{background:var(--raised);color:var(--ink)}
+ol button[aria-pressed=true] time{color:var(--verdigris);opacity:1}
+ol button:focus-visible{outline:3px solid var(--verdigris)}
+
+.show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.show.flip .words{order:2}
+.show.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
+.show video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--raised)}
+
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:32px}
+dl div{padding:20px 0;border-top:1px solid var(--line)}
+dt{font-family:var(--display);font-size:23px;line-height:1.3}
+dd{color:var(--soft);margin-top:4px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:32px}
+.cols p{color:var(--soft);margin-top:10px}
+.maker{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.maker img{width:100%;height:auto}
+footer{padding:36px var(--side) 48px;margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer p{max-width:60em}footer p+p{margin-top:10px}
+
+@media(max-width:960px){.stage{grid-template-columns:1fr}.show,.show.flip{grid-template-columns:1fr}.show.flip .words{order:0}.cols{grid-template-columns:1fr;gap:28px}}
+@media(max-width:700px){body{font-size:17px}dl{grid-template-columns:1fr}.hero{height:82svh;min-height:540px}.hero video{height:100%;object-position:50% 100%}.title{top:44px}
+.maker{grid-template-columns:1fr}.maker img{max-width:260px}
+.steps .stage{gap:14px}.steps .picture{position:sticky;top:10px;z-index:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#next{transition:none}}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archimedes: 3D modelling by voice and hand for Apple Vision Pro</title>
+<meta name="description" content="Say what you want to build and it appears in your room. Archimedes is a 3D modelling app for Apple Vision Pro with real CAD, a real wind tunnel and characters that walk.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Archimedes">
+<meta property="og:description" content="Say what you want to build. It appears in your room. 3D modelling for Apple Vision Pro.">
+<meta property="og:image" content="https://lupa583.github.io/media/share.jpg">
+<meta property="og:url" content="https://lupa583.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#221B16">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <video class="loop" data-src="media/hero.mp4" poster="media/hero.jpg" muted loop playsinline aria-label="A castle, hills, a river and a forest are built in a living room, one spoken sentence at a time"></video>
+  <div class="title">
+    <h1>Archimedes</h1>
+    <p>Say what you want to build.<br>It appears in your room.</p>
+    <a class="button" href="#trailer" id="watch">Watch the trailer</a>
+  </div>
+</header>
+
+<main>
+<section class="intro">
+  <p class="lead">Archimedes is a 3D modelling app for Apple Vision Pro. You talk, point and pull, and it builds real, editable models: race cars you can test and print, castles, whole valleys, characters that get up and walk.</p>
+</section>
+
+<section class="trailer" id="trailer">
+  <video id="film" src="media/trailer.mp4" poster="media/trailer.jpg" controls controlslist="nodownload" preload="none" playsinline></video>
+</section>
+
+<section class="steps" aria-labelledby="steps-h">
+  <div class="words">
+    <h2 id="steps-h">From an empty room to a snowed-in castle in 43 seconds</h2>
+    <p>One recording, at normal speed. Pick a sentence to see the room right after it. The trailer has all fifteen.</p>
+  </div>
+  <div class="stage">
+    <div class="picture"><img id="now" src="media/step-01.jpg" width="1600" height="900" alt=""><img id="next" alt="" aria-hidden="true"></div>
+    <ol id="list"></ol>
+  </div>
+</section>
+
+<section class="show">
+  <div class="words">
+    <h2>Real CAD, not a sketch of it</h2>
+    <p>This car is built in Autodesk Fusion while you stand next to it. Mirror the wheels, round an edge by 4&nbsp;mm, engrave the number. Every size keeps its name, so weeks later “set the rear span to 50” still works.</p>
+    <p class="fact">The whole car took 36 seconds. Shown at 4× speed.</p>
+  </div>
+  <video class="loop" data-src="media/car.mp4" poster="media/car.jpg" muted loop playsinline aria-label="An F1 style car grows step by step from a box in the living room"></video>
+</section>
+
+<section class="show flip">
+  <div class="words">
+    <h2>Then ask the air</h2>
+    <p>“Run the wind tunnel” starts a real flow simulation in OpenFOAM on the Mac. Half a minute later the air streams around the car in your room, red where it pushes, blue where it pulls, with the drag of every part beside it.</p>
+    <p class="fact">This run: 0.458&nbsp;N of drag at 20&nbsp;m/s, solved in 32 seconds.</p>
+  </div>
+  <video class="loop" data-src="media/wind.mp4" poster="media/wind.jpg" muted loop playsinline aria-label="Streamlines flow around the race car, coloured by pressure"></video>
+</section>
+
+<section class="show">
+  <div class="words">
+    <h2>Draw a body and it learns to walk</h2>
+    <p>Draw a few strokes in the air: a body, a leg, an arm. Ask for a face, a cape and a wizard hat. Archimedes makes a skeleton out of your strokes, so “make him walk” just works, and the character goes to Unity with its animations.</p>
+  </div>
+  <video class="loop" data-src="media/walk.mp4" poster="media/walk.jpg" muted loop playsinline aria-label="A character with a wizard hat and a red cape waves and walks"></video>
+</section>
+
+<section class="say">
+  <h2>More things you can say</h2>
+  <dl>
+    <div><dt>“How heavy is it?”</dt><dd>Weight, balance and what each part adds.</dd></div>
+    <div><dt>“Can I print this?”</dt><dd>Checks walls, overhangs and size, then slices it for a 3D printer.</dd></div>
+    <div><dt>“Find the best rear span between 40 and 60&nbsp;mm”</dt><dd>Changes the size, runs the wind tunnel on each one and keeps the winner.</dd></div>
+    <div><dt>“Puff my drawing up”</dt><dd>Turns a drawing on paper into a 3D figure you can pose.</dd></div>
+    <div><dt>“Split this to fit the printer”</dt><dd>Cuts big parts into pieces, with holes for pins.</dd></div>
+    <div><dt>“Change step 3 to 20&nbsp;mm”</dt><dd>Goes back in the history and redoes everything after it.</dd></div>
+    <div><dt>“Grow it like a willow”</dt><dd>Reshapes a tree you drew, in nine ways of growing.</dd></div>
+    <div><dt>“Teach me how to round edges”</dt><dd>One of 304 lessons, in three courses from first box to finished car.</dd></div>
+  </dl>
+</section>
+
+<section class="parts">
+  <h2>Three apps, one workshop</h2>
+  <div class="cols">
+    <div><h3>On the headset</h3><p>The model at any size, hand tracking, a voice that listens for its name, and a marble Archimedes who answers. Written in Swift with RealityKit and ARKit.</p></div>
+    <div><h3>On the Mac</h3><p>The heavy work: Fusion for CAD, a live Blender engine for sculpting and scenes, OpenFOAM for air and Bambu Studio for printing.</p></div>
+    <div><h3>On iPhone and iPad</h3><p>Scan an object, measure a shelf with LiDAR, sketch with the Pencil, or paint the model while someone else wears the headset.</p></div>
+  </div>
+</section>
+
+<section class="maker">
+  <img src="media/head.png" width="720" height="720" alt="The marble head of Archimedes, the app's assistant" loading="lazy">
+  <div class="words">
+    <h2>A project by Nicolas</h2>
+    <p>Archimedes isn’t released, and there’s nothing to download. This page is here to show what it can do.</p>
+    <p><a href="https://github.com/Lupa583">Lupa583 on GitHub</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>The app footage on this page was recorded from the running app in Apple’s Vision Pro simulator. A script gave it the sentences; the voices and music in the trailer were added afterwards.</p>
+  <p>© 2026 Nicolas. All rights reserved. An independent project, not affiliated with Apple, Autodesk, the Blender Foundation, OpenFOAM, Bambu Lab or Unity. Their names are trademarks of their owners.</p>
+</footer>
+<script src="page.js"></script>
+</body>
+</html>
